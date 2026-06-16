@@ -16,7 +16,7 @@ class ApiClient {
   ApiClient._();
   static final ApiClient instance = ApiClient._();
 
-  static const String _baseUrl = 'https://besab-production.up.railway.app/api';
+  static const String _baseUrl = 'http://10.0.2.2:8000/api';
   static const String _apiKey  = '8f38b5fbf0bc437285f2c62ed6e447eab56f78c8f95239a7';
   static const _timeout = Duration(seconds: 10);
 
@@ -64,9 +64,9 @@ class ApiClient {
       if (res.statusCode >= 200 && res.statusCode < 300) return res;
       throw ApiException(res.statusCode, _extractMessage(res));
     } on SocketException {
-      throw ApiException(0, 'No internet connection.');
+      throw ApiException(0, 'Tidak ada koneksi internet. Pastikan Wifi atau data seluler aktif.');
     } on TimeoutException {
-      throw ApiException(0, 'Server timeout.');
+      throw ApiException(0, 'Waktu koneksi habis. Server tidak merespons.');
     } catch (e) {
       throw ApiException(0, e.toString());
     }
@@ -75,7 +75,8 @@ class ApiClient {
   String _extractMessage(http.Response res) {
     try {
       final m = jsonDecode(res.body) as Map<String, dynamic>;
-      return (m['message'] as String?) ?? 'HTTP ${res.statusCode}';
+      final msg = (m['message'] as String?) ?? 'Error';
+      return 'HTTP ${res.statusCode} : $msg';
     } catch (_) {
       return 'HTTP ${res.statusCode}';
     }

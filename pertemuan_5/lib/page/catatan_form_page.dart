@@ -134,7 +134,8 @@ class _CatatanFormPageState extends State<CatatanFormPage> {
                   filled: true, fillColor: cs.surfaceContainerLow,
                 ),
                 textCapitalization: TextCapitalization.sentences,
-                validator: (v) => (v == null || v.trim().isEmpty) ? 'Judul tidak boleh kosong' : null,
+                // validator dihapus untuk mensimulasikan error server 422
+                // validator: (v) => (v == null || v.trim().isEmpty) ? 'Judul tidak boleh kosong' : null,
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<String>(

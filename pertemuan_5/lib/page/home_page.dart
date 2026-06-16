@@ -18,10 +18,16 @@ class _HomePageState extends State<HomePage> {
     _muatUlang();
   }
 
-  void _muatUlang() {
+  Future<void> _muatUlang() async {
+    final future = ApiClient.instance.getAll();
     setState(() {
-      _futureCatatan = ApiClient.instance.getAll();
+      _futureCatatan = future;
     });
+    try {
+      await future;
+    } catch (_) {
+      // Error ditangani oleh FutureBuilder
+    }
   }
 
   IconData _iconKategori(String k) {
